@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}News de Chiara !{% endblock %}
+
+
+{% block body %}
+
+{% include 'partials/_order_button.html.twig' with { route: 'news', order } %}
+<div class="main-container">
+    <div class="card">
+        <!-- <div class="card-header">
+          <span class="title">Introduction</span>
+          <span class="date">15/03/2024 - 23h00</span>
+        </div> -->
+        <div class="body">
+            <div class="card-img intro"><img src="{{ asset('coeur.jpg') }}" /></div>
+            <div class="card-body">Bonjour à tous, <br>
+                Vous êtes ici sur une page créée par tonton Nico pour que nous puissions vous donner des nouvelles de Chiara et de notre parcours depuis jeudi 7 mars 2024,  le 1er jour du reste de notre vie !
+            </div>
+        </div>
+    </div>
+    <hr style="border-color: lightgrey; border-style: dashed;">
+
+    {% for news in newsList %}
+        {% include 'partials/_news_card.html.twig' with {news, additionalImages} %}
+    {% endfor %}
+
+    <!--
+    <div class="image-big" *ngIf="imageBig" (click)="hideImageBig()">
+        <img [src]="imageBig" />
+    </div>
+    -->
+</div>
+
+<div id="image-big">
+</div>
+
+
+
+<script>
+    document.getElementById('image-big').addEventListener('click', hideImageBig);
+
+    function displayImageBig(dir, image) {
+        const img = document.createElement('img');
+        img.src = '{{ asset('/') }}' + dir + '/' + image;
+
+        let imgDiv = document.getElementById('image-big');
+        imgDiv.append(img);
+        imgDiv.className = "active";
+    }
+
+    function hideImageBig() {
+        let imgDiv = document.getElementById('image-big');
+        imgDiv.innerHTML = '';
+        imgDiv.className = "";
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+<div class="card{% if news.status == false %} inactive{% endif %}">
+    <div class="card-header">
+        {% if admin is defined and admin and news.coverImage is not empty %}
+            <div>
+                <img src="{{ asset('cover_images/' ~ news.coverImage) }}" width="150" alt="{{ news.coverImage }}" />
+            </div>
+        {% endif %}
+        <span class="title">{{ news.title }}</span>
+        {% if admin is defined and admin %}
+            <div class="news-btns">
+                <div>
+                    <!-- <i class="fa-solid fa-eye"></i> -->
+                    <a href="{{ path('edit_form', { 'id': news.id }) }}"><i class="fa-solid fa-pen fa-lg" ></i></a>
+                    {% if news.status == true %}
+                        <a class="delete-news" href="{{ path('delete', { 'id': news.id }) }}"><i class="fa-solid fa-trash fa-lg"></i></a>
+                    {% else %}
+                        <a class="activate-news" href="{{ path('activate', { 'id': news.id }) }}"><i class="fa-solid fa-check fa-lg"></i></a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    {% if admin is not defined or not admin %}
+        <div class="body">
+            {% if news.coverImage is not empty %}
+                <div class="card-img">
+                    <img id="cover-img-{{ news.id }}" src="{{ asset('cover_images/' ~ news.coverImage) }}" alt="{{ news.coverImage }}" />
+                </div>
+                <script>
+                    document.getElementById('cover-img-{{ news.id }}').addEventListener('click', () => {
+                        displayImageBig('cover_images', '{{ news.coverImage }}');
+                    })
+                </script>
+            {% endif %}
+            <div class="card-body">{{ news.body | raw }}</div>
+        </div>
+        {% if additionalImages is not empty and additionalImages[news.id] is not empty %}
+            <div class="card-footer">
+                <div class="flex wrap">
+                    {% for image in additionalImages[news.id] %}
+                        {% if image is not empty %}
+                        <div class="card-imgs">
+                            <img id="img-{{ news.id }}-add{{ loop.index }}" src="{{ asset('additional_images/' ~ image) }}" alt="{{ image }}" />
+                        </div>
+                        <script>
+                            document.getElementById('img-{{ news.id }}-add{{ loop.index }}').addEventListener('click', () => {
+                                displayImageBig('additional_images','{{ image }}');
+                            })
+                        </script>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>

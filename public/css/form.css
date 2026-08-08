@@ -1,0 +1,125 @@
+:root {
+    --background-color: white;
+    --input-background-color: white;
+    --border-color: lightgrey;
+    --button-background-color: white;
+    --text-color: black;
+    --tab-border-color: rgba(0, 0, 0, .12);
+}
+
+form {
+    margin: 1rem auto;
+    max-width: 80%;
+}
+
+.button:active, .button:focus, .file-cta:active, .file-cta:focus, .file-name:active, .file-name:focus, .input:active, .input:focus, .is-active.button, .is-active.file-cta, .is-active.file-name, .is-active.input, .is-active.pagination-ellipsis, .is-active.pagination-link, .is-active.pagination-next, .is-active.pagination-previous, .is-active.textarea, .is-focused.button, .is-focused.file-cta, .is-focused.file-name, .is-focused.input, .is-focused.pagination-ellipsis, .is-focused.pagination-link, .is-focused.pagination-next, .is-focused.pagination-previous, .is-focused.textarea, .pagination-ellipsis:active, .pagination-ellipsis:focus, .pagination-link:active, .pagination-link:focus, .pagination-next:active, .pagination-next:focus, .pagination-previous:active, .pagination-previous:focus, .select select.is-active, .select select.is-focused, .select select:active, .select select:focus, .textarea:active, .textarea:focus {
+    outline: 0;
+}
+
+.input:active, .input:focus, .is-active.input, .is-active.textarea, .is-focused.input, .is-focused.textarea, .select select.is-active, .select select.is-focused, .select select:active, .select select:focus, .textarea:active, .textarea:focus {
+    border-color: #485fc7;
+    box-shadow: 0 0 0 .125em #485fc740;
+}
+
+.control {
+    box-sizing: border-box;
+    clear: both;
+    font-size: 1rem;
+    position: relative;
+    text-align: inherit;
+}
+
+.input, .select select, .textarea {
+    background-color: var(--input-background-color);
+    color: var(--text-color);
+    border-color: var(--border-color);
+    border-radius: 4px;
+}
+
+.input, .textarea {
+    box-shadow: inset 0 0.0625em 0.125em #0a0a0a0d;
+    max-width: 100%;
+    width: 100%;
+}
+
+.label {
+    color: var(--text-color);
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.label:not(:last-child) {
+    margin-bottom: 0.5em;
+}
+
+.field:not(:last-child) {
+    margin-bottom: 1.5rem;
+}
+
+.control.has-icons-left .icon, .control.has-icons-right .icon {
+    color: #dbdbdb;
+    height: 2.5em;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 2.5em;
+    z-index: 4;
+}
+
+.control.has-icons-right .icon.is-right {
+    right: 0;
+}
+
+.select {
+    display: inline-block;
+    max-width: 100%;
+    position: relative;
+    vertical-align: top;
+}
+
+.select select {
+    cursor: pointer;
+    display: block;
+    font-size: 1em;
+    max-width: 100%;
+    outline: 0;
+}
+
+.select select:not([multiple]) {
+    padding-right: 2.5em;
+}
+
+.select:not(.is-multiple) {
+    height: 2.5em;
+}
+
+.select.is-fullwidth, .select.is-fullwidth select {
+    width: 100%;
+}
+
+.select:not(.is-multiple):not(.is-loading):after {
+    border-color: var(--text-color);
+    right: 1.125em;
+    z-index: 4;
+}
+
+
+.form-group {
+    margin: 0.5rem 0 0 0;
+}
+
+#back-btn {
+    margin-left: 10px;
+}
+
+.image-associee {
+    display: flex;
+    align-items: center;
+    margin: 20px 0 0 20px;
+}
+
+.image-associee img {
+    width: 250px;
+    margin-right: 20px;
+}

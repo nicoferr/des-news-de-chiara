@@ -1,0 +1,182 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}News de Chiara - Publier{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/form.css') }}" />
+{% endblock %}
+
+{% block body %}
+    <div class="main-container">
+        <a href="{{ path('admin') }}"><button id="back-btn" class="btn btn-secondary">Retour</button></a>
+
+        {{ form_start(form) }}
+        <div class="form-group">
+            {{ form_label(form.title) }}
+            {{ form_widget(form.title, {'attr': {'class': 'form-control' }}) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(form.body) }}
+            {{ form_widget(form.body, {'attr': {'class': 'form-control' }}) }}
+        </div>
+
+        <!-- Champ image "couverture" de la news -->
+        <div class="form-group">
+            <label for="image">Image <em>(optionnel)</em> :</label>
+            {{ form_widget(form.image, { 'attr': { 'class': 'form-control', 'accept': 'image/*' }}) }}
+
+            <div id="display-image" class="flex wrap">
+                {% if news.coverImage is not empty %}
+                    <div class="image-associee">
+                        <img src="{{ asset('cover_images/'~ news.coverImage)  }}" alt="{{ news.coverImage }}" title="{{ news.coverImage }}" />
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Champ images multiples à afficher en BAS de la news -->
+        <div class="form-group">
+            <label for="images">Images supplémentaires <em>(optionnel)</em> :</label>
+            {{ form_widget(form.images, { 'attr': { 'class': 'form-control', 'accept': 'image/*'}}) }}
+
+            <div id="display-images" class="flex space-around">
+                {% if news.additionalImages is not empty %}
+                    {% set images = news.additionalImages | split(',') %}
+                    {% for image in images %}
+                        <div class="image-associee">
+                            <img src="{{ asset('additional_images/'~ image)  }}" alt="{{ image }}" title="{{ image }}" />
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="btns-container">
+            {% if edit %}
+                <button class="btn btn-success">Modifier</button>
+            {% else %}
+                <button class="btn btn-success">Publier</button>
+            {% endif %}
+        </div>
+        {{ form_end(form) }}
+    </div>
+
+    <script src="https://cdn.tiny.cloud/1/vtazv0iirbdyu93l457olfpb47byz3lak4lg6g3j02456wld/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        (() => {
+            setTimeout(() => {
+                tinymce.init({
+                    selector: '#news_body',
+                    forced_root_block: 'div',
+                    menubar: false,
+                    toolbar: [
+                        { name: 'history', items: [ 'undo', 'redo' ] },
+                        { name: 'formatting', items: [ 'bold', 'italic' ] },
+                        { name: 'alignment', items: [ 'alignleft', 'aligncenter', 'alignright', 'alignjustify' ] },
+                        { name: 'indentation', items: [ 'outdent', 'indent' ] }
+                    ],
+                    statusbar: false
+                })
+            }, 500)
+        })();
+    </script>
+    <script>
+        function onFilePick(event) {
+            let imageFile = event.target.files[0];
+            const displayImageDiv = document.getElementById('display-image');
+            displayImageDiv.innerHTML = "";
+
+            const reader = new FileReader();
+
+            reader.addEventListener('load', (e) => {
+                const image = e.target.result;
+                const div = document.createElement('div');
+                div.className = "image-associee";
+
+                const img = document.createElement('img');
+                img.src = image.toString();
+                img.alt = 'Cover image';
+                img.title = 'Cover image';
+
+                const button = document.createElement('div');
+                button.className = "btn btn-secondary";
+                button.addEventListener('click', function(e) {
+                    const dt = new DataTransfer();
+
+                    event.target.files = dt.files;
+                    div.remove();
+                });
+
+                const icon = document.createElement('i');
+                icon.className = "fa-solid fa-trash";
+                button.appendChild(icon);
+
+                div.appendChild(img);
+                div.appendChild(button);
+
+                displayImageDiv.appendChild(div);
+            });
+            reader.readAsDataURL(imageFile);
+        }
+
+        function onMultipleFilePick(event) {
+            let imageFiles = event.target.files;
+            const displayImagesDiv = document.getElementById('display-images');
+            displayImagesDiv.innerHTML = "";
+
+            for(let i = 0; i < imageFiles.length; i++) {
+                const reader = new FileReader();
+
+                reader.addEventListener('load', (e) => {
+                    const image = e.target.result;
+                    const div = document.createElement('div');
+                    div.className = "flex flex-column-reverse image-associee";
+
+                    const img = document.createElement('img');
+                    img.src = image.toString();
+                    img.alt = 'Image associée';
+                    img.title = 'Image associée';
+
+                    const button = document.createElement('div');
+                    button.className = "btn btn-secondary";
+                    button.addEventListener('click', function(e) {
+                        const dt = new DataTransfer();
+
+                        if(imageFiles.length === 1) {
+                            event.target.files = dt.files;
+                            div.remove();
+
+                            return;
+                        }
+
+                        for(let j = 0; j < imageFiles.length; j++) {
+                            if(i !== j) {
+                                dt.items.add(imageFiles[j]);
+                            }
+                        }
+                        imageFiles = dt.files;
+                        event.target.files = dt.files;
+                        div.remove();
+                    });
+
+                    const icon = document.createElement('i');
+                    icon.className = "fa-solid fa-trash";
+                    button.appendChild(icon);
+
+                    div.appendChild(img);
+                    div.appendChild(button);
+
+                    displayImagesDiv.appendChild(div);
+                });
+                reader.readAsDataURL(imageFiles[i]);
+            }
+        }
+
+        (function() {
+            document.getElementById('news_image').addEventListener('change', onFilePick);
+            document.getElementById('news_images').addEventListener('change', onMultipleFilePick);
+        })();
+    </script>
+{% endblock %}

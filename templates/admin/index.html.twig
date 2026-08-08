@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - News de Chiara !{% endblock %}
+
+{% block body %}
+
+    <div class="main-container flex flex-column">
+
+        {% include 'partials/_order_button.html.twig' with { route: 'admin', order } %}
+        {% include 'partials/_logout_button.html.twig' %}
+
+        <a href="{{ path('news_form') }}">
+            <button class="btn btn-primary add-news">
+                <i class="fa-solid fa-plus"></i>
+                <span>Ajouter une news</span>
+            </button>
+        </a>
+
+        {% for news in newsList %}
+            {% include 'partials/_news_card.html.twig' with {news, admin: true } %}
+        {% endfor %}
+
+        <!--
+        <div class="image-big" *ngIf="imageBig" (click)="hideImageBig()">
+            <img [src]="imageBig" />
+        </div>
+        -->
+    </div>
+
+{% endblock %}

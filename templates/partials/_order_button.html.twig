@@ -1,0 +1,6 @@
+<a href="{{ path(route, { 'order' : (order is not empty ? '' : 'desc') }) }}">
+    <button class="btn btn-primary" id="reverse">
+        <span>Afficher par date {{ order is not empty ? 'croissante' : 'décroissante' }}</span>
+        <i class="fa-solid {{  order is not empty ? 'fa-arrow-down-a-z' : 'fa-arrow-up-a-z' }}"></i>
+    </button>
+</a>
